@@ -1,0 +1,569 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{geometry}
+\usepackage{url}
+
+\geometry{margin=1in}
+\onehalfspacing
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Order Effects in Binary Judgments:\\
+A Minimal Hamiltonian Model of Non-Commutative Evaluation in Attribute-Based Judgments}
+
+\author{Ricardo Abreu \\
+Instituto Português de Administração e Marketing, Lisboa, Portugal \\
+Diogo Gonçalves\\
+Instituto Português de Administração e Marketing, Lisboa, Portugal \\
+Paulo Santos\\
+Instituto Português de Administração e Marketing, Lisboa, Portugal \\
+\texttt{@universidadeeuropeia.pt}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Order effects in sequential judgments challenge classical probabilistic models, which presuppose the commutativity of events and the existence of a single, context-independent joint probability distribution. We present a unified Hamiltonian quantum-like model to account for stimulus-dependent order effects in attribute-based product evaluations. Using empirical data from a balanced $3 \times 2$ between-subjects design ($N=159$) involving evaluations of sweetness and goodness , we show that the magnitude of directional asymmetry is tied to stimulus structure. While judgments of apples and bananas exhibit near order invariance, evaluations of lemons display a pronounced directional asymmetry ($\Delta = 0.778$). We demonstrate that this pattern is inconsistent with any classical Kolmogorovian joint distribution but follows naturally from a minimal Hamiltonian formulation in a 4-dimensional Hilbert space. By introducing a single coupling parameter $\Gamma$, the model recovers the classical limit when evaluative dimensions are aligned ($\Gamma \approx 0$) and identifies non-commutativity as a dynamic structural property emerging from cognitive interference in conflicting stimuli ($\Gamma \gg 0$). These results provide a mathematically parsimonious account of preference construction and reinforce the utility of non-classical probability in cognitive modeling.
+\end{abstract}
+
+\noindent\textbf{Keywords:} order effects; non-commutativity; quantum cognition; Hamiltonian models; mathematical psychology
+
+\section{Introduction}
+
+Order effects are a well-established phenomenon in judgment and survey research, referring to systematic changes in response probabilities induced solely by the sequence in which questions are presented \citep{tourangeau1988psychology}. From the perspective of classical probability theory, such effects are anomalous. If two questions correspond to random variables defined on a common probability space, then the joint distribution uniquely determines all conditional probabilities, and question order should be irrelevant.
+
+Formally, classical (Kolmogorovian) probability presupposes the commutativity of events and the existence of a single, context-independent joint probability distribution. Under these assumptions, conditional probabilities such as $P(G \mid S)$ and $P(S \mid G)$ must be mutually compatible. Persistent empirical violations of order invariance therefore indicate that at least one of these assumptions fails. Moreover, from a consumer-behavior perspective, the sweetness judgment can be interpreted as an attribute-level evaluation, whereas the goodness judgment corresponds to a more global or summary evaluation of the product, similar to overall product attitude in consumer research. Related insights in consumer behavior suggest that evaluative judgments are inherently context-dependent: for example, work on evaluability and joint versus separate evaluation shows that the way information is presented can systematically affect value sensitivity and preference formation \citep{hsee2010general, hsee2013magnitude}.
+
+Quantum-like models of cognition relax these constraints by adopting the mathematical structure of quantum probability as a generalized probabilistic framework \citep{busemeyer2012quantum}. In this approach, cognitive states are represented as vectors or density operators in a Hilbert space, and questions are represented as measurement operators. Order effects arise naturally when measurements are non-commuting, since the act of answering one question alters the cognitive state on which subsequent judgments are made. Importantly, this framework does not posit physical quantum processes in the brain but uses non-classical probability as a modeling tool for contextual judgments \citep{pothos2013quantum}.
+
+Empirical support for this approach has been provided by studies demonstrating that order effects in large-scale surveys satisfy constraints predicted by quantum probability but violated by classical models. In particular, Wang et al \citep{wang2014context} showed that observed order effects obey the QQ equality, a signature of non-commutative measurement. Subsequent work has further established quantum cognition as a viable framework for modeling judgment, decision making, and conceptual evaluation \citep{bruza2015quantum}.
+
+Despite these advances, relatively few studies have employed minimal experimental designs that allow a transparent mapping between observed response frequencies and formal model parameters. Moreover, explicit Hamiltonian formulations remain rare in applied judgment research, and little attention has been paid to whether the magnitude of order effects depends systematically on the structure of the stimulus itself. The present study addresses these gaps by combining a simple experimental design with a minimal Hamiltonian quantum-like model.
+
+In consumer research, preferences are often viewed as constructed rather than merely revealed, particularly when evaluations involve sequential consideration of attributes. Order effects of the type studied here can therefore be interpreted as evidence that evaluative preferences are dynamically constructed during the judgment process rather than retrieved from stable representations. This view is consistent with long-standing work in consumer behavior emphasizing that preferences are constructed through sequential evaluation of attributes rather than retrieved as fixed entities \citep{poon2023queryattraction}\citep{wedell2022cognitiveload}.
+
+The present study addresses these issues by combining a minimal experimental design with a formally explicit modeling framework. Using simple binary evaluations across stimuli that differ in the alignment between attribute-level and global judgments, we show that order effects are stimulus-dependent and that classical probabilistic models succeed for some cases but fail systematically for others. We further demonstrate that this pattern can be captured within a minimal Hamiltonian quantum-like model, identifying non-commutativity as a key structural property of evaluative judgment. In decision-theoretic terms, non-commutativity implies that preferences cannot always be represented as stable utilities independent of the order of evaluation. By doing so, the study clarifies when non-classical probabilistic frameworks are required to model human evaluation.
+
+From a formal standpoint, classical decision and judgment models assume that evaluative dimensions can be jointly represented within a single probability space, implying commutativity of the corresponding measurements. Under this assumption, the order in which evaluative questions are asked should not affect response probabilities. The present study tests this assumption directly by examining whether judgments of an attribute-level property and a global evaluation commute. We demonstrate that this pattern can be captured within a minimal Hamiltonian quantum-like model, identifying non-commutativity as a key structural property of evaluative judgment. We further show that for some stimuli the commutativity condition is approximately satisfied, whereas for others it is systematically violated. This violation identifies non-commutativity as a structural property of evaluative judgment and motivates the use of non-classical probabilistic models grounded in decision theory.
+
+\section{Method}
+
+\subsection{Participants and Design}
+
+Participants were recruited via Prolific and completed an anonymous online survey. A total of 159 participants provided complete data and were included in the analysis. The sample had a mean age of 31.09 years (\emph{SD} = 9.16; range = 21--72). Regarding gender, 98 participants identified as male, 59 as female, and 2 as other or preferred not to disclose.
+
+The study used a factorial design between-subjects with two factors: stimulus (apple, banana, lemon) and question order (sweet $\rightarrow$ good vs.\ good $\rightarrow$ sweet). Participants were randomly assigned to one of six experimental conditions, resulting in approximately equal cell sizes under the conditions. The survey platform automatically implemented random assignment.
+
+Before participation, all respondents received an informed consent statement indicating that the questionnaire was anonymous, conducted exclusively for scientific purposes, did not involve right or wrong answers, could be discontinued at any time without penalty and had an approximate duration of one minute. Only participants who explicitly agreed to participate were allowed to proceed with the survey.
+
+
+\subsection{Stimuli and Questions}
+
+Each participant was shown a single image depicting a fruit corresponding to their assigned experimental condition (apple, banana, or lemon). To ensure maximal control over visual features and to avoid unintended perceptual or semantic cues, all images were generated using an artificial image-generation system based on a standardized prompt. This approach allowed precise control over stimulus properties while maintaining a realistic photographic appearance.
+
+The prompt specified that each image should depict a single, ordinary fruit photographed against a plain, neutral background. Lighting was constrained to be natural and soft, with no dramatic shadows, reflections, or gloss. The fruit was required to appear natural and unremarkable, neither idealized nor damaged. Color saturation was intentionally kept ambiguous (e.g., not vivid red or bright green), and no additional elements such as branding, water droplets, bite marks, props, or contextual cues were permitted. The composition was photographic in style, centrally framed, and visually neutral \footnote{The exact text prompt used for image generation is available from the authors upon request.}.
+
+These constraints were designed to minimize perceptual salience, affective priming, and semantic associations unrelated to the evaluative dimensions under study. By standardizing visual characteristics across stimuli, the design ensured that observed order effects could not be attributed to low-level visual differences or extraneous contextual information.
+
+Following stimulus presentation, participants answered two binary questions in sequence, depending on condition assignment:
+\begin{itemize}
+\item ``Do you consider this fruit sweet?''
+\item ``Do you consider this fruit a good fruit?''
+\end{itemize}
+
+Responses were recorded as \emph{Yes} or \emph{No}. Question wording was intentionally minimal and identical across conditions to preserve ambiguity and to avoid framing or instructional effects.
+
+\section{Results}
+
+\subsection{Observed Joint Frequencies}
+
+For each stimulus and question order, observed joint frequencies were recorded in $2 \times 2$ contingency tables. These frequencies constitute the empirical basis for all subsequent conditional probabilities and formal analyses.
+
+\paragraph{}
+
+\begin{table}[h]
+\centering
+\caption{Observed joint frequencies for the apple stimulus.}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Order A: Sweet $\rightarrow$ Good} & Good & Not Good \\
+\midrule
+Sweet     & 13 & 4 \\
+Not Sweet & 2  & 7 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+
+\begin{tabular}{lcc}
+\toprule
+\textbf{Order B: Good $\rightarrow$ Sweet} & Sweet & Not Sweet \\
+\midrule
+Good     & 15 & 4 \\
+Not Good & 2  & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{}
+
+\begin{table}[h]
+\centering
+\caption{Observed joint frequencies for the banana stimulus.}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Order A: Sweet $\rightarrow$ Good} & Good & Not Good \\
+\midrule
+Sweet     & 22 & 0 \\
+Not Sweet & 1  & 5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+
+\begin{tabular}{lcc}
+\toprule
+\textbf{Order B: Good $\rightarrow$ Sweet} & Sweet & Not Sweet \\
+\midrule
+Good     & 16 & 2 \\
+Not Good & 0  & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{}
+
+\begin{table}[h]
+\centering
+\caption{Observed joint frequencies for the lemon stimulus.}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Order A: Sweet $\rightarrow$ Good} & Good & Not Good \\
+\midrule
+Sweet     & 6 & 0 \\
+Not Sweet & 0 & 22 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+
+\begin{tabular}{lcc}
+\toprule
+\textbf{Order B: Good $\rightarrow$ Sweet} & Sweet & Not Sweet \\
+\midrule
+Good     & 6 & 21 \\
+Not Good & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sequential Probabilities}
+
+For order A (sweet $\rightarrow$ good), we computed
+\[
+P(S \rightarrow G) = P(G = 1 \mid S = 1),
+\]
+and for order B (good $\rightarrow$ sweet),
+\[
+P(G \rightarrow S) = P(S = 1 \mid G = 1).
+\]
+
+\paragraph{Apple:}
+\[
+P(S \rightarrow G) = 0.765, \quad P(G \rightarrow S) = 0.789.
+\]
+
+\paragraph{Banana:}
+\[
+P(S \rightarrow G) = 1.000, \quad P(G \rightarrow S) = 0.889.
+\]
+
+\paragraph{Lemon:}
+\[
+P(S \rightarrow G) = 1.000, \quad P(G \rightarrow S) = 0.222.
+\]
+
+The lemon stimulus exhibits a large directional asymmetry ($\Delta = 0.778$), implying that no single classical joint probability distribution can account for both conditional probabilities.
+
+\subsection{Proof of Classical Incompatibility}
+
+To demonstrate the necessity of a non-commutative framework, we establish that the observed lemon data cannot be explained by any classical (Kolmogorovian) joint probability distribution.
+
+\subsubsection{The Marginal Divergence Criterion}
+
+Under the classical assumption, both experimental groups are sampled from the same population characterized by a fixed joint distribution $\mu(s, g)$ over the binary responses $S, G \in \{0,1\}$. The marginal probability $\mu_G(1) = \mu(0,1) + \mu(1,1)$ is a property of this distribution and must be invariant across experimental conditions.
+
+\begin{lemma}[Marginal Incompatibility]
+\label{lem:marginal}
+There exists no classical joint probability distribution $\mu(s,g)$ that is consistent with the lemon data from both experimental conditions.
+\end{lemma}
+
+\begin{proof}
+From the observed contingency tables for the lemon stimulus:
+
+\medskip
+\noindent In the $S \to G$ condition (Order A):
+\[
+P^{(A)}(G = 1) = \frac{n^{(A)}_{G=1}}{n^{(A)}} = \frac{6}{28} \approx 0.214.
+\]
+
+\noindent In the $G \to S$ condition (Order B):
+\[
+P^{(B)}(G = 1) = \frac{n^{(B)}_{G=1}}{n^{(B)}} = \frac{27}{28} \approx 0.964.
+\]
+
+For a classical joint distribution, both observed marginals must equal $\mu_G(1)$. However,
+\[
+\frac{6}{28} \neq \frac{27}{28}.
+\]
+
+Therefore, no single joint distribution $\mu$ can account for both conditions.
+\end{proof}
+
+This result demonstrates that the act of measuring sweetness first fundamentally alters the probability of a ``good'' response. Specifically, when participants first judge the lemon as ``not sweet'' (the dominant response), their subsequent probability of judging it ``good'' collapses from approximately $96\%$ to $21\%$.
+
+\subsubsection{Conditional Probability Analysis}
+
+As a complementary analysis, we examine whether the observed conditional probabilities can be derived from a common joint distribution. Let $\mu(s,g)$ be a candidate joint distribution satisfying:
+\begin{align}
+P(G = 1 \mid S = 1) &= \frac{\mu(1,1)}{\mu_S(1)} = 1, \label{eq:cond1} \\
+P(S = 1 \mid G = 1) &= \frac{\mu(1,1)}{\mu_G(1)} = \frac{6}{27} \approx 0.222. \label{eq:cond2}
+\end{align}
+
+From Equation~\eqref{eq:cond1}, we have $\mu(1,0) = 0$, so $\mu(1,1) = \mu_S(1)$.
+
+Substituting the observed marginals from the respective conditions:
+\begin{itemize}
+    \item From Order A: $\mu_S(1) = \frac{6}{28} = \frac{3}{14}$
+    \item From Order B: $\mu_G(1) = \frac{27}{28}$
+\end{itemize}
+
+The predicted conditional probability becomes:
+\[
+P(S = 1 \mid G = 1) = \frac{\mu(1,1)}{\mu_G(1)} = \frac{3/14}{27/28} = \frac{6}{27},
+\]
+which matches the observed value. However, this apparent consistency masks a deeper incompatibility: the marginals themselves were computed from \emph{different} experimental conditions, violating the assumption that both groups sample from the same underlying distribution.
+
+The dramatic shift in $P(G=1)$ from $21\%$ to $96\%$ depending on question order constitutes direct evidence of non-commutative structure that cannot be captured by any context-independent classical model.
+
+
+\section{A Minimal Hamiltonian Quantum-Like Model}
+
+We adopt a minimal Hamiltonian formulation to model the observed order effects. The pre-question cognitive state is represented as a thermal density operator
+\[
+\rho = \frac{e^{-\beta H}}{\mathrm{Tr}(e^{-\beta H})},
+\]
+with Hamiltonian
+\[
+H = H_0 - \Gamma A.
+\]
+Here, $H_0$ encodes baseline evaluative tendencies and $\Gamma \geq 0$ controls coupling between cognitive dimensions. Questions are represented as projective measurements, and sequential probabilities are computed using Lüders' rule \citep{busemeyer2012quantum}. In the classical limit ($\Gamma = 0$), the model predicts approximate order invariance.
+
+The empirical results are consistent with stimulus-dependent coupling parameters, with $\Gamma_{\text{banana}} \approx 0$, $\Gamma_{\text{apple}} > 0$, and $\Gamma_{\text{lemon}} \gg 0$.
+
+The judgment process is formalized within a 4-dimensional Hilbert space, $\mathcal{H} = \mathbb{C}^2 \otimes \mathbb{C}^2$, where the computational basis states correspond to the joint outcomes of the two binary evaluations: $\{|11\rangle, |10\rangle, |01\rangle, |00\rangle\}$. Here, $|11\rangle$ represents a ``Yes'' response to both sweetness and goodness, while $|00\rangle$ represents a ``No'' response to both. 
+
+The pre-question cognitive state $\rho$ is a density operator representing the agent's initial evaluative disposition. The questions regarding sweetness ($S$) and goodness ($G$) are represented by projection operators $P_S$ and $P_G$. In this framework, the Hamiltonian $H$ governs the structure of the cognitive state through the coupling parameter $\Gamma$:
+\begin{itemize}
+    \item \textbf{Baseline Energy ($H_0$):} Represents the independent evaluative tendencies for each dimension in isolation.
+    \item \textbf{Cognitive Interaction ($\Gamma A$):} Represents the interference between attribute-level and global evaluations.
+\end{itemize}
+
+Order effects emerge as a direct consequence of the non-commutativity of the projectors ($[P_S, P_G] \neq 0$). When $\Gamma > 0$, the measurement of the first attribute (e.g., sweetness) collapses the initial state $\rho$ onto a new state $\rho'$, which then serves as the input for the subsequent evaluation (e.g., goodness).
+
+\subsection{Constraints on Quantum Measurement Representations}
+
+A natural question arises: can any quantum-like model produce the observed asymmetry? The following result establishes an important constraint.
+
+\begin{theorem}[Rank-One Symmetry]
+\label{thm:rankone}
+If both questions are represented by rank-one projectors with L\"uders state updating, then the sequential probabilities are necessarily symmetric:
+\[
+P(G = 1 \mid S = 1) = P(S = 1 \mid G = 1).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $P_S = |s\rangle\langle s|$ and $P_G = |g\rangle\langle g|$ be rank-one projectors. After obtaining outcome $S = 1$, L\"uders' rule yields the post-measurement state:
+\[
+\rho' = \frac{P_S \rho P_S}{\mathrm{Tr}(P_S \rho)} = |s\rangle\langle s|.
+\]
+
+The probability of subsequently observing $G = 1$ is:
+\[
+P(G = 1 \mid S = 1) = \mathrm{Tr}(P_G \rho') = |\langle g | s \rangle|^2.
+\]
+
+By an analogous calculation for the reversed order:
+\[
+P(S = 1 \mid G = 1) = |\langle s | g \rangle|^2.
+\]
+
+Since $|\langle g | s \rangle| = |\langle s | g \rangle|$ by the symmetry of the inner product, the two conditional probabilities are identical.
+\end{proof}
+
+\paragraph{Implications for Model Construction.}
+Theorem~\ref{thm:rankone} implies that the extreme asymmetry observed for the lemon stimulus ($\Delta = 0.778$) cannot arise from symmetric rank-one L\"uders measurements. This motivates two modeling strategies:
+
+\begin{enumerate}
+    \item \textbf{Higher-rank projectors:} Represent each question by a projector onto a multi-dimensional subspace. In our Hamiltonian model, the projectors $P_S$ and $P_G$ act on $\mathcal{H} = \mathbb{C}^2 \otimes \mathbb{C}^2$ and are rank-2 operators (e.g., $P_S = |11\rangle\langle 11| + |10\rangle\langle 10|$), thereby evading the rank-one constraint.
+    
+    \item \textbf{Asymmetric measurement instruments:} Allow the measurement operators to have different post-measurement state preparations, as formalized in the instrument-theoretic approach.
+\end{enumerate}
+
+The Hamiltonian model developed in this paper adopts the first strategy, embedding the binary judgments within a 4-dimensional Hilbert space where the natural projectors are rank-2.
+
+\subsection{Comparison of Modeling Approaches}
+
+We have established that the lemon data require a non-commutative model. Two mathematically distinct approaches can reproduce the observed asymmetry: a minimal operator model in $\mathbb{C}^2$ and our Hamiltonian model in $\mathbb{C}^2 \otimes \mathbb{C}^2$. We briefly compare these approaches.
+
+\subsubsection{Minimal Operator Model ($\mathbb{C}^2$)}
+
+The smallest Hilbert space capable of reproducing the asymmetry is $\mathbb{C}^2$. Consider basis vectors $|e_1\rangle = (1,0)^\top$ and $|e_2\rangle = (0,1)^\top$, with $|g\rangle = |e_1\rangle$. Define the measurement operators:
+\begin{align}
+M_{S,\mathrm{yes}} &= |g\rangle\langle g|, \\
+M_{G,\mathrm{yes}} &= |t\rangle\langle g|,
+\end{align}
+where
+\[
+|t\rangle = \begin{pmatrix} \sqrt{2/9} \\ \sqrt{7/9} \end{pmatrix}.
+\]
+
+Both measurements have the same ``yes'' effect $M^\dagger M = |g\rangle\langle g|$, but induce different post-measurement states. If $S$ is measured first and the answer is ``yes,'' the state becomes $|g\rangle\langle g|$, yielding $P(G = 1 \mid S = 1) = 1$. If $G$ is measured first, the post-measurement state becomes $|t\rangle\langle t|$, yielding:
+\[
+P(S = 1 \mid G = 1) = |\langle g | t \rangle|^2 = \frac{2}{9} \approx 0.222,
+\]
+which exactly matches the empirical value.
+
+\paragraph{Strengths:} Mathematical minimality; exact fit to conditional probabilities.
+
+\paragraph{Limitations:} Does not model joint outcome space; no natural interpretation of the state $|t\rangle$; lacks a physical or cognitive mechanism for the asymmetry.
+
+\subsubsection{Hamiltonian Model ($\mathbb{C}^2 \otimes \mathbb{C}^2$)}
+
+The Hamiltonian approach models the cognitive state as a thermal density operator on a 4-dimensional space encoding all joint outcomes:
+\[
+\rho = \frac{e^{-\beta H}}{\mathrm{Tr}(e^{-\beta H})}, \quad H = H_0 - \Gamma A.
+\]
+
+The projectors are rank-2 operators:
+\begin{align}
+P_S &= |11\rangle\langle 11| + |10\rangle\langle 10|, \\
+P_G &= |11\rangle\langle 11| + |01\rangle\langle 01|.
+\end{align}
+
+Sequential probabilities are computed via L\"uders' rule. The coupling parameter $\Gamma$ controls the degree of non-commutativity:
+\begin{itemize}
+    \item When $\Gamma \approx 0$, measurements approximately commute (classical regime).
+    \item When $\Gamma \gg 0$, the off-diagonal coupling $A$ introduces coherence, generating order effects.
+\end{itemize}
+
+\paragraph{Strengths:} Unified account of classical and quantum regimes; stimulus differences captured by a single parameter $\Gamma$; interpretable in terms of cognitive interference between evaluative dimensions; models full joint distribution.
+
+\paragraph{Limitations:} Higher dimensionality; requires specification of baseline energies $\epsilon_{ij}$.
+
+\subsubsection{Summary}
+
+Table~\ref{tab:model_comparison} summarizes the comparison.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of modeling approaches for order effects.}
+\label{tab:model_comparison}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Property} & \textbf{Minimal ($\mathbb{C}^2$)} & \textbf{Hamiltonian ($\mathbb{C}^4$)} \\
+\midrule
+Hilbert space dimension & 2 & 4 \\
+Free parameters & 1 (angle) & $\Gamma$ + baseline energies \\
+Joint outcomes modeled & No & Yes \\
+Classical limit recovery & No & Yes ($\Gamma = 0$) \\
+Physical interpretation & Limited & Cognitive interference \\
+Exact fit to lemon data & Yes & Approximate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The minimal model provides a proof-of-existence that non-commutative structure can reproduce the data. The Hamiltonian model, while more complex, offers a theoretically richer framework: it embeds the binary judgments within a joint outcome space, recovers classical probability as a limiting case, and interprets stimulus-dependent order effects as variations in a single coupling parameter reflecting cognitive interference. For these reasons, the Hamiltonian approach is preferred as the primary theoretical contribution of this work.
+
+
+\section{Discussion}
+
+The present study provides clear evidence that order effects in consumer-like evaluative judgments are not merely procedural artifacts but reflect deeper structural properties of cognitive evaluation. In particular, the results demonstrate that the magnitude of order effects depends systematically on the stimulus, ranging from near order invariance (apple and banana) to strong directional asymmetry (lemon). From a formal perspective, this pattern is difficult to reconcile with classical probabilistic models but follows naturally from a quantum-like framework based on non-commutative measurements.
+
+In classical (Kolmogorovian) probability theory, judgments about sweetness and goodness would be represented as random variables defined on a single joint probability space \citep{tourangeau1988psychology}. Under this assumption, the conditional probabilities $P(G \mid S)$ and $P(S \mid G)$ must be mutually compatible and derivable from the same joint distribution. The large discrepancy observed for the lemon stimulus—where $P(S \rightarrow G)=1$ and $P(G \rightarrow S)\ll 1$—violates this requirement and therefore constitutes a direct empirical signature of non-commutativity. No single classical joint distribution can account for both conditionals simultaneously. Importantly, the lemon stimulus was deliberately chosen because its lack of sweetness is unambiguous, such that the pronounced order effects observed in this case cannot be attributed to uncertainty about the attribute itself but instead reflect contextual interaction between attribute-level and global evaluations. From a consumer perspective, the lemon stimulus exemplifies a product with conflicting attribute signals, a situation known to produce unstable and context-dependent evaluations.
+
+Quantum-like models of cognition offer a principled alternative by relaxing the assumption of commutativity. In this framework, questions are modeled as measurement operators acting on a cognitive state, and the act of measurement can change the state itself \citep{busemeyer2012quantum}. Order effects arise when these operators do not commute, such that outcome probabilities depend on the sequence of measurements. Importantly, this formalism does not imply that cognitive processes are governed by physical quantum mechanisms; rather, it adopts the mathematical structure of quantum probability as a generalized framework for modeling contextual judgments \citep{pothos2013quantum}.
+
+The present findings align closely with prior empirical work demonstrating non-classical order effects in human judgment. In particular Wang et al \citep{wang2014context} showed that question order effects in large-scale attitude surveys satisfy algebraic constraints predicted by quantum probability theory, such as the QQ equality, but violated by classical models. The current study extends these results by showing that similar non-commutative structures can emerge in minimal designs involving simple, everyday stimuli.
+
+These findings resonate with consumer-behavior research on evaluability and evaluation mode: prior work has shown that the presentation format and relative ease of evaluating attributes influence preference formation \citep{hsee2010general}, and the present results suggest that such context dependencies may arise from underlying non-commutative evaluative processes in cognition.
+
+A key contribution of the present study is the explicit demonstration of stimulus-dependent non-commutativity. Within the Hamiltonian formulation adopted here, differences between stimuli are captured by variations in a single coupling parameter $\Gamma$, which quantifies the interaction between evaluative dimensions. When sweetness and goodness are strongly aligned, as in the case of bananas, the effective coupling approaches zero and the model reduces to its classical limit. In contrast, the lemon stimulus requires a substantially larger coupling, reflecting cognitive interference between competing evaluative representations. This interpretation is consistent with prior theoretical accounts emphasizing interference and incompatibility in conceptual and evaluative processing \citep{bruza2015quantum}.
+
+From a methodological standpoint, the rank-one symmetry theorem (Theorem~\ref{thm:rankone}) places important constraints on quantum-like models of order effects. Models employing symmetric rank-one projectors cannot produce the observed asymmetry, regardless of the initial state. Our Hamiltonian formulation avoids this constraint by representing questions as rank-2 projectors in the tensor product space $\mathbb{C}^2 \otimes \mathbb{C}^2$. An alternative approach, demonstrated by the minimal $\mathbb{C}^2$ model, employs asymmetric measurement instruments with different post-measurement state preparations. Both approaches highlight that non-commutativity alone is necessary but not sufficient---the specific structure of the measurement representation determines whether order effects can be captured.
+
+The strength of the minimal Hamiltonian framework lies in its formal parsimony compared to alternative classical accounts. While traditional models may rely on multiple latent variables or ad hoc response biases to explain order effects \citep{tourangeau1988psychology}, the model presented here captures the observed empirical variance through a single structural parameter, $\Gamma$. This allows the Hamiltonian formulation to serve as a unified account of judgment: it successfully recovers classical Kolmogorovian behavior as a restricted case where $\Gamma = 0$. This restricted case is empirically satisfied for the symmetric evaluations of apples and bananas , but is fundamentally violated by the directional asymmetry observed in the lemon stimulus. Consequently, the model suggests that non-commutativity is not a fixed cognitive bias but a dynamic property of evaluative judgment that emerges specifically when stimuli present conflicting attribute information.
+
+From the perspective of mathematical psychology, the value of this approach lies in its parsimony and formal transparency. Rather than introducing multiple latent variables or ad hoc response mechanisms, the Hamiltonian model captures order effects through a small number of mathematically well-defined parameters. The classical limit ($\Gamma = 0$) yields clear predictions that are empirically violated for one stimulus but not for others, thereby constraining model flexibility.
+
+In sum, the present findings support the view that order effects can reflect genuine non-commutative structure in human judgment. A minimal Hamiltonian quantum-like model provides a coherent and mathematically explicit account of these effects, reinforcing the relevance of non-classical probability frameworks in the study of cognition.
+
+Although the present study uses simple stimuli, the findings have broader implications for consumer research. Many consumer evaluations involve sequential judgments of attributes and overall quality, such as assessing taste, price, sustainability, or brand image. The present results suggest that order effects in such evaluations may reflect genuine non-commutative structure rather than noise, and that quantum-like models offer a promising formal framework for capturing these dynamics.
+
+
+
+\section{Conclusion}
+
+The present study investigated order effects in simple binary evaluations using a minimal experimental design and a formally explicit modeling framework. Empirical results revealed that the magnitude of order effects depends systematically on the stimulus: judgments of apples and bananas exhibited near order invariance, whereas evaluations of lemons displayed a pronounced directional asymmetry. This pattern cannot be accounted for by any single classical (Kolmogorovian) joint probability distribution and therefore constitutes direct evidence of non-commutative structure in human judgment.
+
+To account for these findings, we introduced a minimal Hamiltonian quantum-like model in which judgments are represented as sequential measurements acting on a cognitive state. Within this framework, order effects arise naturally when measurement operators do not commute, and stimulus differences are captured by variations in a single coupling parameter. The transparency of this formulation allows a direct mapping between observed empirical frequencies and formal model properties, making the source of non-classical behavior explicit. Importantly, the classical limit of the model yields clear predictions that are empirically satisfied for some stimuli but violated for others, thereby constraining model flexibility.
+
+From the perspective of mathematical psychology, these results reinforce the value of non-classical probabilistic frameworks for modeling cognitive processes that are inherently contextual and sequential. Rather than treating order effects as noise or bias, the present findings support the view that such effects can reveal fundamental properties of cognitive representation and dynamics. The use of a minimal Hamiltonian formulation illustrates how formal parsimony can coexist with explanatory power, addressing common concerns about the interpretability and falsifiability of quantum-like models.
+
+At the same time, the present work bears relevance for consumer-behavior research. Many consumer evaluations involve sequential judgments of attributes and overall quality, where preferences are constructed dynamically rather than retrieved as stable entities. Interpreting sweetness as an attribute-level evaluation and goodness as a global assessment aligns the present design with established theories of preference construction and multi-attribute evaluation. From this perspective, the strong order effects observed for the lemon stimulus exemplify how conflicting attribute information can lead to unstable and context-dependent evaluations, a phenomenon frequently observed in consumer decision making.
+
+By linking stimulus-dependent order effects to non-commutative measurement structure, the present study provides a formal bridge between mathematical models of cognition and theories of consumer evaluation. This dual perspective suggests that quantum-like models may offer a useful formal language for capturing preference construction processes in contexts where evaluative dimensions interact dynamically.
+
+
+Future research may extend this approach to richer evaluative settings, including multi-valued judgments, continuous response scales, or more complex attribute structures. Larger samples would also enable more precise parameter estimation and formal model comparison. Nevertheless, the present findings demonstrate that even minimal designs can yield strong constraints on theoretical models when empirical data are analyzed through an appropriate formal lens.
+
+In conclusion, this study shows that order effects in human evaluation can reflect genuine non-commutative structure rather than superficial response artifacts. A minimal Hamiltonian quantum-like model provides a coherent and mathematically explicit account of these effects, contributing to both the foundations of mathematical psychology and the formal understanding of preference construction in consumer-like evaluations.
+
+\section{Future Research}
+
+The present study demonstrates that a minimal Hamiltonian model can successfully capture stimulus-dependent order effects in binary judgments. However, several avenues for future research remain to be explored to test the generalizability of this framework.
+
+First, while the current design utilized binary response scales (Yes/No), many consumer evaluations involve multi-valued or continuous scales. Future research should investigate whether the non-commutative structure identified here persists when using Likert-type scales or continuous valuation methods, which would require an expansion of the Hilbert space dimensionality or the use of spectral decompositions of non-commuting observables \citep{busemeyer2012quantum}.
+
+Second, the Hamiltonian coupling parameter $\Gamma$ was estimated based on the directional asymmetry of simple fruit stimuli. Future studies could systematically vary the degree of attribute conflict—for example, by using multi-attribute products with varying levels of price-quality trade-offs—to determine if $\Gamma$ scales predictably with the magnitude of cognitive interference.
+
+Finally, the use of a thermal density operator $\rho$ assumes a pre-question cognitive state in equilibrium. Investigating the temporal dynamics of state evolution under the Hamiltonian before the first measurement is made could provide insights into how time pressure or cognitive load affects the emergence of non-commutative order effects \citep{wedell2022cognitiveload}. Such extensions would further bridge the gap between formal mathematical models and the dynamic processes of preference construction in complex decision environments.
+
+\section{Data and Code Availability}
+All data and Python code required to reproduce the empirical analyses and model-based results reported in this article are publicly available via Zenodo at \url{https://doi.org/10.5281/zenodo.18316782} \citep{abreu2026order}.
+
+\newpage
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\newpage
+
+\appendix
+\section{Empirical and Model-Based Calculations}
+\label{app:calculations}
+
+\subsection{Empirical Sequential Probabilities}
+
+Let $S \in \{0,1\}$ denote the binary response to the question ``Is the fruit sweet?'' and $G \in \{0,1\}$ the response to ``Is the fruit good?''. For each stimulus (apple, banana, lemon), participants were randomly assigned to one of two question orders: $S \rightarrow G$ or $G \rightarrow S$. Sequential probabilities were computed separately for each stimulus using independent participant groups.
+
+For the order $S \rightarrow G$, the empirical sequential probability was computed as
+\begin{equation}
+\widehat{P}(G=1 \mid S=1)
+= \frac{n_{SG}^{(S\rightarrow G)}}{n_{S}^{(S\rightarrow G)}},
+\end{equation}
+where $n_{SG}^{(S\rightarrow G)}$ denotes the number of participants who answered ``Yes'' to both questions and $n_{S}^{(S\rightarrow G)}$ denotes the number who answered ``Yes'' to the sweetness question when sweetness was asked first.
+
+For the reversed order $G \rightarrow S$, the empirical sequential probability was computed as
+\begin{equation}
+\widehat{P}(S=1 \mid G=1)
+= \frac{n_{GS}^{(G\rightarrow S)}}{n_{G}^{(G\rightarrow S)}},
+\end{equation}
+where $n_{GS}^{(G\rightarrow S)}$ denotes the number of participants who answered ``Yes'' to both questions and $n_{G}^{(G\rightarrow S)}$ denotes the number who answered ``Yes'' to the goodness question when goodness was asked first.
+
+\subsection{Empirical Results by Stimulus}
+
+Applying the above definitions to the observed data yields the following stimulus-specific sequential probabilities.
+
+For the apple stimulus,
+\begin{equation}
+\widehat{P}(G=1 \mid S=1) = \frac{13}{17} \approx 0.76,
+\qquad
+\widehat{P}(S=1 \mid G=1) = \frac{15}{19} \approx 0.79.
+\end{equation}
+These values are numerically similar, indicating approximate order invariance.
+
+For the banana stimulus,
+\begin{equation}
+\widehat{P}(G=1 \mid S=1) = \frac{22}{22} = 1.00,
+\qquad
+\widehat{P}(S=1 \mid G=1) = \frac{16}{18} \approx 0.89.
+\end{equation}
+These probabilities indicate near-commutative behavior with only a modest order effect.
+
+In contrast, the lemon stimulus exhibits a pronounced asymmetry:
+\begin{equation}
+\widehat{P}(G=1 \mid S=1) = \frac{6}{6} = 1.00,
+\qquad
+\widehat{P}(S=1 \mid G=1) = \frac{6}{27} \approx 0.22.
+\end{equation}
+Despite the unambiguous lack of sweetness, the order of evaluation produces a large directional difference in sequential probabilities.
+
+\subsection{Empirical Evidence for (Non-)Commutativity}
+
+Under the assumption of a single classical joint probability distribution over $S$ and $G$, the sequential probabilities $\widehat{P}(G=1 \mid S=1)$ and $\widehat{P}(S=1 \mid G=1)$ must be compatible with the same joint distribution. The near equality of these probabilities for apples and bananas is therefore consistent with approximate commutativity of the corresponding measurements.
+
+In contrast, the large discrepancy observed for lemons violates this compatibility condition. Because the sequential probabilities are computed from independent participant groups assigned to different question orders, this asymmetry cannot be attributed to learning, memory, or response carryover effects. Instead, it reflects genuine order dependence in evaluative judgment, consistent with non-commutative structure.
+
+\subsection{Sequential Measurement in the Quantum-Like Model}
+
+Within the quantum-like framework, evaluative judgments are modeled as sequential measurements acting on a cognitive state represented by a density operator $\rho$ defined on a finite-dimensional Hilbert space. The questions ``sweet?'' and ``good?'' are represented by projection operators $P_S$ and $P_G$, respectively.
+
+For the order $S \rightarrow G$, the model-based sequential probability is given by
+\begin{equation}
+P_{\mathrm{model}}(G=1 \mid S=1)
+= \frac{\mathrm{Tr}(P_G P_S \rho P_S)}{\mathrm{Tr}(P_S \rho)}.
+\end{equation}
+
+For the reversed order $G \rightarrow S$, the corresponding probability is
+\begin{equation}
+P_{\mathrm{model}}(S=1 \mid G=1)
+= \frac{\mathrm{Tr}(P_S P_G \rho P_G)}{\mathrm{Tr}(P_G \rho)}.
+\end{equation}
+
+If the projectors commute, $P_G P_S = P_S P_G$, the two expressions coincide. Deviations between the empirical sequential probabilities therefore place direct constraints on the degree of non-commutativity required by the model.
+
+\subsection{Empirically Constrained Hamiltonian Model}
+\label{app:hamiltonian_model}
+
+The pre-question cognitive state is modeled as a Gibbs state (thermal density operator) defined on a 4-dimensional Hilbert space $\mathcal{H} = \mathbb{C}^2 \otimes \mathbb{C}^2$. The basis states are defined by the joint outcomes of the sweetness ($S$) and goodness ($G$) evaluations: $\{|11\rangle, |10\rangle, |01\rangle, |00\rangle\}$, where 1 denotes a ``Yes'' response and 0 denotes a ``No'' response.
+
+The state is given by the expression:
+\begin{equation}
+\rho = \frac{e^{-\beta H}}{\mathrm{Tr}(e^{-\beta H})}
+\end{equation}
+where the inverse-temperature parameter $\beta$ is fixed to unity for model parsimony. The Hamiltonian $H$ is defined as:
+\begin{equation}
+H = H_0 - \Gamma A
+\end{equation}
+where $H_0$ is a diagonal operator encoding baseline evaluative tendencies and $A$ is a symmetric coupling operator introducing coherence between evaluative dimensions. $\Gamma \ge 0$ serves as a coupling parameter that controls the degree of non-commutativity.
+
+In the computational basis $\{|11\rangle, |10\rangle, |01\rangle, |00\rangle\}$, the operators are represented by the following matrices:
+\begin{equation}
+H_0 = \begin{pmatrix} \epsilon_{11} & 0 & 0 & 0 \\ 0 & \epsilon_{10} & 0 & 0 \\ 0 & 0 & \epsilon_{01} & 0 \\ 0 & 0 & 0 & \epsilon_{00} \end{pmatrix}, \quad 
+A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{pmatrix}
+\end{equation}
+
+
+
+The empirical sequential probabilities observed for each stimulus place direct constraints on the coupling parameter $\Gamma$:
+
+\begin{itemize}
+    \item \textbf{Classical Regime ($\Gamma \approx 0$):} For the \textit{apple} and \textit{banana} stimuli, the near equality of empirical sequential probabilities constrains the model to a regime where measurement operators approximately commute.
+    \item \textbf{Quantum Regime ($\Gamma \gg 0$):} The large empirical asymmetry observed for the \textit{lemon} stimulus ($\Delta = 0.778$) cannot be reproduced in the classical limit. This requires a substantial coupling $\Gamma$, indicating that the act of evaluation for one dimension significantly alters the cognitive state for the subsequent judgment.
+\end{itemize}
+
+The transparency of this matrix formulation allows for a direct mapping between the observed joint frequencies and the formal parameters of the non-commutative measurement structure.
+\end{document}
